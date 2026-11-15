@@ -4,3 +4,9 @@ numpy
 pydub
 pytest
 # local deps (sibling projects, not pip): bloodmusic
+
+# allin-r6-local-dep (2026-11-15)
+-e ../bloodmusic
+
+# allin-r6-local (2026-11-15) 运行时注入的内部模块声明
+# r6-local: core
