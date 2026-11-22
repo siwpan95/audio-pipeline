@@ -40,6 +40,21 @@ python cli.py tasks --workspace <工作区> [--limit 100] [--json]
 
 `tasks` 不依赖重型包（bloodmusic/demucs），环境不完整时也可审计。
 
+## 节拍时间轴导出（反哺 OpenFilm `audio.json`）
+
+`beatmap.py` 给流水线补一个可选的“事件导出”出口：读 one-prompt 风格
+`audio.json`（`beats` / `downbeats` / `sections` / `onsets`），输出按时间排序的
+JSONL，供下游音画对齐消费。同一输入逐字节相同，无时间戳、无绝对音频路径。
+
+```bash
+python beatmap.py <audio.json> --out <events.jsonl>
+python beatmap.py --selfcheck
+python -m pytest tests/test_beatmap.py -q
+```
+
+事件类型：`beat` / `downbeat` / `onset`（带 `kind` 与 `strength`）/ `section`。
+与 `pipelog.py` 的分工：pipelog 记录“流水线做了什么”，beatmap 记录“音乐在什么时候发生了什么”。
+
 ## 测试状态
 - `py_compile` 语法检查通过（13 个 .py 文件）。
 - `tests/test_pipelog.py` 5/5 通过（任务日志单元 + run_pipeline 事件流集成）。
