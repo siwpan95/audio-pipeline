@@ -1,0 +1,12 @@
+# 知识资产声明 —— audio-pipeline 仓（S4 批量起草 2026-12-06；role/资产为机器草稿，待核）
+schema: pkm/entry/v0
+repo: audio-pipeline
+role: 纯音乐制作流水线（编排层）—— 把「拆歌 → 单音源导出 → 混音/分轨保留 → 后期重分离」四阶段串成一条 CLI 流
+owner: SIWPAN
+assets:
+  - path: docs/*.md
+    kind: record
+    freshness: never
+    expires: never
+knowledge:
+  toolkit: none
